@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
-import 'room_list.dart'; // ไปหน้า RoomList
+import 'room_crud.dart'; // ไปหน้า RoomList
 
-class LoginAdmin extends StatefulWidget {
-  const LoginAdmin({super.key});
+class LoginadminPage extends StatefulWidget {
+  const LoginadminPage({super.key});
 
   @override
-  State<LoginAdmin> createState() => _LoginPageState();
+  State<LoginadminPage> createState() => _LoginadminPageState();
 }
 
-class _LoginPageState extends State<LoginAdmin> {
+class _LoginadminPageState extends State<LoginadminPage> {
   TextEditingController username = TextEditingController();
   TextEditingController password = TextEditingController();
 
@@ -24,7 +24,7 @@ class _LoginPageState extends State<LoginAdmin> {
 
     try {
       var url = Uri.parse(
-          "http://localhost/flutter_booking_66709769/php_api/login.php");
+          "http://localhost/flutter_booking_66709769/php_api/login_admin.php");
 
       var response = await http.post(
         url,
@@ -39,9 +39,10 @@ class _LoginPageState extends State<LoginAdmin> {
       if (data["status"] == "success") {
         Navigator.pushReplacement(
           context,
-          MaterialPageRoute(
-            builder: (context) => RoomList(name: data['name'],)),
-        );
+           MaterialPageRoute(builder: (context) => RoomPage(name: data["name"],))
+          );
+          
+        
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(

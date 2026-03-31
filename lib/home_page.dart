@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'booking_list.dart';
 import 'login.dart';
 import 'login_admin.dart';
+
 // สร้างหน้า HomePage (หน้าแรก)
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -15,7 +16,7 @@ class HomePage extends StatelessWidget {
       backgroundColor: const Color.fromARGB(255, 238, 173, 233), // ✅ ใส่ตรงนี้
       appBar: AppBar(
         title: const Text('หน้าแรก'),
-        backgroundColor: const Color.fromARGB(255, 172, 99, 175),
+        backgroundColor: const Color.fromARGB(255, 218, 151, 182),
         foregroundColor: Colors.white, // ✅ สีไอคอน + ข้อความ
       ),
 
@@ -26,8 +27,8 @@ class HomePage extends StatelessWidget {
           children: [
             // 🔸 Header ของ Drawer (ส่วนหัว)
             const UserAccountsDrawerHeader(
-              accountName: Text('lalida'), // ชื่อผู้ใช้
-              accountEmail: Text('L@gmail.com'), // อีเมล
+              accountName: Text('film'), // ชื่อผู้ใช้
+              accountEmail: Text('f@gmail.com'), // อีเมล
               currentAccountPicture: CircleAvatar(
                 child: Icon(Icons.person), // ไอคอนโปรไฟล์
               ),
@@ -42,36 +43,37 @@ class HomePage extends StatelessWidget {
               },
             ),
 
-            // 🔸 เมนู: ไปหน้า Page 1
+            // 🔸 เมนู: logi admin
             ListTile(
-              leading: const Icon(Icons.pageview),
-              title: const Text('ข้อมูลการจอง'),
+              leading: const Icon(Icons.create_new_folder),
+              title: const Text('ไปหน้า Page 2'),
               onTap: () {
                 Navigator.pop(context); // ปิด Drawer ก่อน
 
                 // 🔹 เปิดหน้าใหม่ (Page1)
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (_) => const  BookingList()),
+                  MaterialPageRoute(builder: (_) => const BookingList()),
                 );
               },
             ),
 
             // 🔸 เมนู: ไปหน้า Page 2
             ListTile(
-              leading: const Icon(Icons.create_new_folder),
-              title: const Text('Login Admin'),
+              leading: const Icon(Icons.login),
+              title: const Text('login admin'),
               onTap: () {
                 Navigator.pop(context); // ปิด Drawer ก่อน
 
                 // 🔹 เปิดหน้าใหม่ (Page2)
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (_) => const  LoginAdmin()),
+                  MaterialPageRoute(builder: (_) => const LoginadminPage()),
                 );
               },
             ),
 
+          
 
           ],
         ),
@@ -87,7 +89,7 @@ class HomePage extends StatelessWidget {
             //////////////////////////////////////////////////
             Center(
               child: Image.asset(
-                'assets/images/1.jpg',
+                'assets/images/banner1.jpg',
                 width: 400,
                 height: 200,
                 fit: BoxFit.cover,
